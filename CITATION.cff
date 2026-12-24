@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use Hasan Primer Studio in your research or teaching, please cite it using the metadata below."
+type: software
+title: "Hasan Primer Studio: Variant-Aware, Thermodynamically Harmonized PCR & qPCR Primer Design Workstation"
+version: 1.0.0
+date-released: "2026-12-24"
+license: MIT
+repository-code: "https://github.com/tahir-hasan-farooqi/hasan-primer-studio"
+url: "https://tahir-hasan-farooqi.github.io/hasan-primer-studio/"
+authors:
+  - family-names: "Hasan"
+    given-names: "Tahir"
+    affiliation: "University of Verona — MSc Molecular & Medical Biotechnology"
+    email: "thasanfarooqi@gmail.com"
+keywords:
+  - bioinformatics
+  - primer-design
+  - pcr
+  - qpcr
+  - allele-dropout
+  - thermodynamics
+  - nearest-neighbor
+  - santalucia
+  - owczarzy
+  - crispr-genotyping
+abstract: >
+  Hasan Primer Studio is an open-source, zero-login client-side web workstation and
+  zero-dependency Python engine for PCR, qPCR, cloning, and CRISPR genotyping primer
+  design. It combines SantaLucia (1998) nearest-neighbor thermodynamics and full
+  three-regime Owczarzy (2004/2008) mixed-ion salt correction with a cross-tool
+  condition harmonizer (IDT, Primer3, NEB Q5/Phusion/Taq), quantitative multi-ancestry
+  population-variant allele-dropout risk scoring with auto-redesign, and pair-aware
+  thermodynamic off-target screening on user-supplied background FASTA sequences, with
+  verified < 1e-9 Python-JavaScript numerical parity.

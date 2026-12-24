@@ -1,0 +1,35 @@
+name: Verification & Parity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Python, JS Parity & Benchmark Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python unit & edge-case tests
+        run: python -m unittest discover -s tests -p "test_primer_studio.py" -v
+
+      - name: Verify Python <-> JavaScript exact numerical parity
+        run: python tests/test_parity.py
+
+      - name: Run open benchmark suite
+        run: python benchmarks/benchmark_suite.py --verify

@@ -1,0 +1,157 @@
+{
+  "version": "1.0.0",
+  "tier1_thermodynamics": {
+    "primers_evaluated": 100,
+    "mean_delta_q5_minus_idt_c": 7.95,
+    "max_delta_q5_minus_idt_c": 10.04,
+    "mean_delta_primer3_minus_idt_c": 3.14,
+    "mean_wallace_error_vs_nn_c": 3.19,
+    "max_wallace_error_vs_nn_c": 8.09
+  },
+  "tier2_variant_redesign": {
+    "targets_tested": 10,
+    "success_rate_pct": 100.0,
+    "mean_baseline_dropout_pct": 16.94,
+    "mean_redesigned_dropout_pct": 0.01,
+    "mean_risk_reduction_pct": 99.94,
+    "zero_3prime_snp_redesign_pct": 100.0,
+    "median_runtime_ms": 828.0,
+    "per_target": [
+      {
+        "target": "Human_GAPDH_exon",
+        "organism": "Homo sapiens",
+        "task": "standard_pcr",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.05,
+        "cross_dimer_dg": -1.68,
+        "runtime_ms": 1025.7
+      },
+      {
+        "target": "Human_TP53_exon5_8",
+        "organism": "Homo sapiens",
+        "task": "standard_pcr",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.2,
+        "cross_dimer_dg": -1.05,
+        "runtime_ms": 1016.7
+      },
+      {
+        "target": "Human_BRCA1_locus",
+        "organism": "Homo sapiens",
+        "task": "qpcr_sybr",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.25,
+        "cross_dimer_dg": -0.16,
+        "runtime_ms": 560.9
+      },
+      {
+        "target": "Human_INS_GCrich",
+        "organism": "Homo sapiens",
+        "task": "standard_pcr",
+        "baseline_dropout_pct": 23.85,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 3,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.14,
+        "cross_dimer_dg": 0.0,
+        "runtime_ms": 770.2
+      },
+      {
+        "target": "Human_ACTB_qPCR",
+        "organism": "Homo sapiens",
+        "task": "qpcr_probe",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.02,
+        "cross_dimer_dg": -1.46,
+        "runtime_ms": 1431.8
+      },
+      {
+        "target": "Mouse_Gapdh_CRISPR",
+        "organism": "Mus musculus",
+        "task": "crispr",
+        "baseline_dropout_pct": 15.62,
+        "redesigned_dropout_pct": 0.09,
+        "risk_reduction_pct": 99.41,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.05,
+        "cross_dimer_dg": -0.67,
+        "runtime_ms": 538.8
+      },
+      {
+        "target": "Ecoli_lacZ_orf",
+        "organism": "Escherichia coli",
+        "task": "standard_pcr",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.02,
+        "cross_dimer_dg": 0.0,
+        "runtime_ms": 926.2
+      },
+      {
+        "target": "Arabidopsis_ACT2",
+        "organism": "Arabidopsis thaliana",
+        "task": "qpcr_sybr",
+        "baseline_dropout_pct": 15.98,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.12,
+        "cross_dimer_dg": -1.64,
+        "runtime_ms": 760.2
+      },
+      {
+        "target": "SARSCoV2_Spike_RBD",
+        "organism": "Viral pathogen",
+        "task": "qpcr_sybr",
+        "baseline_dropout_pct": 15.58,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 2,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.12,
+        "cross_dimer_dg": -3.2,
+        "runtime_ms": 539.7
+      },
+      {
+        "target": "Proteus_16S_AMR",
+        "organism": "Proteus mirabilis",
+        "task": "standard_pcr",
+        "baseline_dropout_pct": 20.49,
+        "redesigned_dropout_pct": 0.0,
+        "risk_reduction_pct": 100.0,
+        "baseline_3prime_snps": 3,
+        "redesigned_3prime_snps": 0,
+        "tm_diff_c": 0.17,
+        "cross_dimer_dg": -0.97,
+        "runtime_ms": 885.8
+      }
+    ]
+  },
+  "tier3_thermodynamic_specificity": {
+    "extendable_5prime_paralog_flagged": true,
+    "blocked_3prime_paralog_filtered": true,
+    "off_targets_detected": 1
+  }
+}
