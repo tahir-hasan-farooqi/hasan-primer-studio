@@ -73,7 +73,7 @@
       --hasan-card-bg: linear-gradient(155deg, rgba(26, 19, 54, 0.82) 0%, rgba(14, 10, 32, 0.94) 100%);
       --hasan-input-bg: rgba(8, 6, 19, 0.88);
       --hasan-inset-bg: rgba(8, 6, 20, 0.74);
-      --hasan-topbar-bg: rgba(12, 9, 28, 0.84);
+      --hasan-topbar-bg: rgba(12, 9, 28, 0.96);
       --hasan-popover-bg: rgba(14, 10, 34, 0.98);
       --hasan-th-bg: #15102d;
 
@@ -118,7 +118,7 @@
       --hasan-card-bg: linear-gradient(155deg, #ffffff 0%, #f6efff 100%);
       --hasan-input-bg: #ffffff;
       --hasan-inset-bg: #f4eeff;
-      --hasan-topbar-bg: rgba(255, 255, 255, 0.88);
+      --hasan-topbar-bg: rgba(255, 255, 255, 0.96);
       --hasan-popover-bg: rgba(255, 255, 255, 0.99);
       --hasan-th-bg: #f1e9fe;
 
@@ -136,11 +136,7 @@
 
     @keyframes hasan-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes hasan-logo-ring { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
-    @keyframes hasan-ring-glow { 0%, 100% { opacity: 0.44; } 50% { opacity: 0.90; } }
-    @keyframes hasan-shim { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-    @keyframes hasan-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes hasan-btn-shine { from { transform: translateX(-140%) skewX(-18deg); } to { transform: translateX(340%) skewX(-18deg); } }
-    @keyframes hasan-dot-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.22); } }
 
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -235,10 +231,9 @@
       border-radius: var(--hasan-r-pill);
       background: var(--hasan-topbar-bg);
       border: 1.5px solid var(--hasan-glass-bd);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      box-shadow: 0 14px 36px -10px rgba(4, 2, 16, 0.52), 0 1px 0 var(--hasan-rim) inset;
+      box-shadow: 0 8px 24px -8px rgba(4, 2, 16, 0.45), 0 1px 0 var(--hasan-rim) inset;
       flex-wrap: wrap;
+      contain: layout style;
     }
 
     .hasan-brand-mini {
@@ -258,23 +253,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      contain: strict;
     }
 
     .hasan-mini-orbit {
       position: absolute;
-      inset: -3px;
+      inset: 1px;
       border-radius: 50%;
       border: 1.5px dashed rgba(139, 92, 246, 0.62);
       pointer-events: none;
+      will-change: transform;
     }
 
     .hasan-mini-disc {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      box-shadow: 0 0 12px rgba(139, 92, 246, 0.45);
+      will-change: transform;
     }
 
     .hasan-brand-text {
@@ -379,29 +376,15 @@
     body.hasan-motion-paused .hasan-icon-pause { display: none; }
     body.hasan-motion-paused .hasan-icon-play { display: block; }
 
-    /* Glass Panels (120fps layered surfaces + film grain) */
+    /* Glass Panels (True 120fps Compositor-Friendly Surface — Zero feTurbulence Repaints) */
     .hasan-glass {
       position: relative;
       background: var(--hasan-panel);
       border: 1.5px solid var(--hasan-glass-bd);
       border-radius: var(--hasan-r-xl);
-      box-shadow:
-        0 20px 54px -16px rgba(4, 2, 18, 0.65),
-        0 0 36px -14px var(--hasan-card-glow),
-        0 1px 0 var(--hasan-rim) inset;
+      box-shadow: 0 12px 30px -12px rgba(4, 2, 18, 0.50), 0 1px 0 var(--hasan-rim) inset;
       padding: 28px;
       margin-block-end: 22px;
-      animation: hasan-fade-in 0.35s var(--hasan-ease) both;
-    }
-
-    .hasan-glass::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
     }
 
     .hasan-glass > * { position: relative; z-index: 1; }
@@ -419,28 +402,28 @@
 
     .hasan-disc-wrap {
       position: relative;
-      width: 146px;
-      height: 146px;
-      margin: 0 auto 18px;
+      width: 162px;
+      height: 162px;
+      padding: 10px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
+      contain: strict;
     }
-    .hasan-disc-wrap.hasan-disc-sm { width: 108px; height: 108px; margin-block-end: 14px; }
+    .hasan-disc-wrap.hasan-disc-sm { width: 124px; height: 124px; padding: 10px; margin-block-end: 12px; }
     .hasan-disc-orbit { position: absolute; border-radius: 50%; pointer-events: none; }
-    .hasan-disc-orbit--outer { inset: -8px; border: 1.8px dashed rgba(139, 92, 246, 0.58); }
+    .hasan-disc-orbit--outer { inset: 2px; border: 1.8px dashed rgba(139, 92, 246, 0.58); will-change: transform; }
     .hasan-disc-orbit--inner {
-      inset: -1px;
-      border: 1.4px solid rgba(232, 121, 249, 0.44);
-      box-shadow: 0 0 24px rgba(139, 92, 246, 0.34);
+      inset: 9px;
+      border: 1.4px solid rgba(232, 121, 249, 0.52);
     }
     .hasan-disc-mask {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      padding: 5px;
-      background: radial-gradient(circle at 30% 25%, rgba(232, 121, 249, 0.36), rgba(139, 92, 246, 0.16) 60%, rgba(8, 6, 19, 0.92));
-      box-shadow: 0 14px 36px rgba(139, 92, 246, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      padding: 4px;
+      background: radial-gradient(circle at 30% 25%, rgba(232, 121, 249, 0.34), rgba(139, 92, 246, 0.16) 60%, rgba(8, 6, 19, 0.92));
       overflow: hidden;
       display: block;
     }
@@ -459,10 +442,6 @@
       body:not(.hasan-motion-paused) .hasan-mini-disc { animation: hasan-spin 22s linear infinite; }
       body:not(.hasan-motion-paused) .hasan-disc-orbit--outer,
       body:not(.hasan-motion-paused) .hasan-mini-orbit { animation: hasan-logo-ring 18s linear infinite; }
-      body:not(.hasan-motion-paused) .hasan-disc-orbit--inner { animation: hasan-ring-glow 3.4s ease-in-out infinite; }
-      body:not(.hasan-motion-paused) .hasan-shimmer-title,
-      body:not(.hasan-motion-paused) .hasan-brand-text { animation: hasan-shim 6.5s linear infinite; }
-      body:not(.hasan-motion-paused) .hasan-live-dot { animation: hasan-dot-pulse 2.2s ease-in-out infinite; }
     }
     .hasan-disc-wrap:hover .hasan-disc-img,
     .hasan-disc-wrap:hover .hasan-disc-orbit--outer { animation-play-state: paused; }
@@ -810,9 +789,7 @@
       border-radius: var(--hasan-r-md);
       border: 1.5px solid var(--hasan-glass-bd);
       background: var(--hasan-popover-bg);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      box-shadow: 0 24px 54px rgba(4, 2, 18, 0.72);
+      box-shadow: 0 16px 38px rgba(4, 2, 18, 0.65);
       color: var(--hasan-tx);
       min-width: 250px;
       max-width: min(360px, calc(100vw - 24px));
@@ -848,16 +825,21 @@
     .hasan-pop-opt strong { font-family: var(--hasan-font-display); font-size: 0.96rem; letter-spacing: 0.03em; }
     .hasan-pop-opt span { font-size: 0.78rem; color: var(--hasan-mt); }
 
-    /* Cards & KPIs */
+    /* Cards & KPIs (Compositor-Friendly Containment) */
     .hasan-card {
       padding: 18px 20px;
       border-radius: var(--hasan-r-lg);
       background: var(--hasan-card-bg);
       border: 1.5px solid var(--hasan-glass-bd2);
-      box-shadow: 0 12px 30px -12px rgba(4, 2, 18, 0.45), 0 1px 0 var(--hasan-rim) inset;
-      transition: transform 0.2s var(--hasan-ease), border-color 0.2s ease;
+      box-shadow: 0 6px 18px -8px rgba(4, 2, 18, 0.36);
+      transition: transform 0.18s var(--hasan-ease), border-color 0.18s ease;
+      contain: layout style;
     }
     .hasan-card:hover { transform: translateY(-2px); border-color: var(--hasan-pr); }
+    #harmonizer-sec, #validation-sec, .hasan-footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 340px;
+    }
 
     .hasan-kpi-label {
       font-family: var(--hasan-font-display);
@@ -3210,17 +3192,23 @@
           applyPolymeraseDefaults(cfg.polymerase);
         }
 
-        wirePopoverSelect("taskBtn", "taskPop", "taskBtnLabel", val => { applyTaskDefaults(val); runDesign(); });
-        wirePopoverSelect("polyBtn", "polyPop", "polyBtnLabel", val => { applyPolymeraseDefaults(val); runDesign(); });
-        wirePopoverSelect("tailFBtn", "tailFPop", "tailFLabel", val => { state.tailF = val; runDesign(); });
-        wirePopoverSelect("tailRBtn", "tailRPop", "tailRLabel", val => { state.tailR = val; runDesign(); });
+        let designRaf = null;
+        function scheduleDesign() {
+          if (designRaf) cancelAnimationFrame(designRaf);
+          designRaf = requestAnimationFrame(() => { designRaf = null; runDesign(); });
+        }
+
+        wirePopoverSelect("taskBtn", "taskPop", "taskBtnLabel", val => { applyTaskDefaults(val); scheduleDesign(); });
+        wirePopoverSelect("polyBtn", "polyPop", "polyBtnLabel", val => { applyPolymeraseDefaults(val); scheduleDesign(); });
+        wirePopoverSelect("tailFBtn", "tailFPop", "tailFLabel", val => { state.tailF = val; scheduleDesign(); });
+        wirePopoverSelect("tailRBtn", "tailRPop", "tailRLabel", val => { state.tailR = val; scheduleDesign(); });
 
         $("tmOptSlider").addEventListener("input", ev => {
           syncSlider(ev.target);
           $("tmOptVal").textContent = `${Number(ev.target.value).toFixed(1)} °C`;
           updateModifiedBadges();
         });
-        $("tmOptSlider").addEventListener("change", () => runDesign());
+        $("tmOptSlider").addEventListener("change", () => scheduleDesign());
 
         ["prodMinInput", "prodMaxInput", "oligoNmInput", "naMmInput", "mgMmInput", "dntpMmInput", "dmsoPctInput"].forEach(id => {
           $(id).addEventListener("input", updateModifiedBadges);
